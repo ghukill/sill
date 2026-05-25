@@ -1,0 +1,1374 @@
+[
+  {
+    "type": "response",
+    "command": "prompt",
+    "success": true
+  },
+  {
+    "type": "agent_start"
+  },
+  {
+    "type": "turn_start"
+  },
+  {
+    "type": "message_start",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Please use bash and echo '42'"
+        }
+      ],
+      "timestamp": 1779679675189
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Please use bash and echo '42'"
+        }
+      ],
+      "timestamp": 1779679675189
+    }
+  },
+  {
+    "type": "message_start",
+    "message": {
+      "role": "assistant",
+      "content": [],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_start",
+      "contentIndex": 0,
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {},
+            "partialJson": ""
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {},
+          "partialJson": ""
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "{\"",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {},
+            "partialJson": "{\""
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {},
+          "partialJson": "{\""
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "command",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {},
+            "partialJson": "{\"command"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {},
+          "partialJson": "{\"command"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "\":\"",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": ""
+            },
+            "partialJson": "{\"command\":\""
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": ""
+          },
+          "partialJson": "{\"command\":\""
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "echo",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo"
+            },
+            "partialJson": "{\"command\":\"echo"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo"
+          },
+          "partialJson": "{\"command\":\"echo"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": " '",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '"
+            },
+            "partialJson": "{\"command\":\"echo '"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '"
+          },
+          "partialJson": "{\"command\":\"echo '"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "42",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '42"
+            },
+            "partialJson": "{\"command\":\"echo '42"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42"
+          },
+          "partialJson": "{\"command\":\"echo '42"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "'",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '42'"
+            },
+            "partialJson": "{\"command\":\"echo '42'"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42'"
+          },
+          "partialJson": "{\"command\":\"echo '42'"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_delta",
+      "contentIndex": 0,
+      "delta": "\"}",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '42'"
+            },
+            "partialJson": "{\"command\":\"echo '42'\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42'"
+          },
+          "partialJson": "{\"command\":\"echo '42'\"}"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "toolcall_end",
+      "contentIndex": 0,
+      "toolCall": {
+        "type": "toolCall",
+        "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+        "name": "bash",
+        "arguments": {
+          "command": "echo '42'"
+        }
+      },
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '42'"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42'"
+          }
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42'"
+          }
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 1682,
+        "output": 21,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 1703,
+        "cost": {
+          "input": 0.00841,
+          "output": 0.00063,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.009040000000000001
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    }
+  },
+  {
+    "type": "tool_execution_start",
+    "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+    "toolName": "bash",
+    "args": {
+      "command": "echo '42'"
+    }
+  },
+  {
+    "type": "tool_execution_update",
+    "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+    "toolName": "bash",
+    "args": {
+      "command": "echo '42'"
+    },
+    "partialResult": {
+      "content": []
+    }
+  },
+  {
+    "type": "tool_execution_update",
+    "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+    "toolName": "bash",
+    "args": {
+      "command": "echo '42'"
+    },
+    "partialResult": {
+      "content": [
+        {
+          "type": "text",
+          "text": "42\n"
+        }
+      ],
+      "details": {}
+    }
+  },
+  {
+    "type": "tool_execution_end",
+    "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+    "toolName": "bash",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "42\n"
+        }
+      ]
+    },
+    "isError": false
+  },
+  {
+    "type": "message_start",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+      "toolName": "bash",
+      "content": [
+        {
+          "type": "text",
+          "text": "42\n"
+        }
+      ],
+      "isError": false,
+      "timestamp": 1779679677452
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "toolResult",
+      "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+      "toolName": "bash",
+      "content": [
+        {
+          "type": "text",
+          "text": "42\n"
+        }
+      ],
+      "isError": false,
+      "timestamp": 1779679677452
+    }
+  },
+  {
+    "type": "turn_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+          "name": "bash",
+          "arguments": {
+            "command": "echo '42'"
+          }
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 1682,
+        "output": 21,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 1703,
+        "cost": {
+          "input": 0.00841,
+          "output": 0.00063,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.009040000000000001
+        }
+      },
+      "stopReason": "toolUse",
+      "timestamp": 1779679675196,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+    },
+    "toolResults": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "42\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1779679677452
+      }
+    ]
+  },
+  {
+    "type": "turn_start"
+  },
+  {
+    "type": "message_start",
+    "message": {
+      "role": "assistant",
+      "content": [],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "text_start",
+      "contentIndex": 0,
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679677452,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": ""
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "text_delta",
+      "contentIndex": 0,
+      "delta": "42",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "42"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679677452,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "42"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    }
+  },
+  {
+    "type": "message_update",
+    "assistantMessageEvent": {
+      "type": "text_end",
+      "contentIndex": 0,
+      "content": "42",
+      "partial": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "42",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0633ac6e33837c8f016a13c1be7dbc8190b46f7d75895be03c\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679677452,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "42",
+          "textSignature": "{\"v\":1,\"id\":\"msg_0633ac6e33837c8f016a13c1be7dbc8190b46f7d75895be03c\",\"phase\":\"final_answer\"}"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    }
+  },
+  {
+    "type": "message_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "42",
+          "textSignature": "{\"v\":1,\"id\":\"msg_0633ac6e33837c8f016a13c1be7dbc8190b46f7d75895be03c\",\"phase\":\"final_answer\"}"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 180,
+        "output": 5,
+        "cacheRead": 1536,
+        "cacheWrite": 0,
+        "totalTokens": 1721,
+        "cost": {
+          "input": 0.0009000000000000001,
+          "output": 0.00015000000000000001,
+          "cacheRead": 0.000768,
+          "cacheWrite": 0,
+          "total": 0.0018180000000000002
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    }
+  },
+  {
+    "type": "turn_end",
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "42",
+          "textSignature": "{\"v\":1,\"id\":\"msg_0633ac6e33837c8f016a13c1be7dbc8190b46f7d75895be03c\",\"phase\":\"final_answer\"}"
+        }
+      ],
+      "api": "openai-codex-responses",
+      "provider": "openai-codex",
+      "model": "gpt-5.5",
+      "usage": {
+        "input": 180,
+        "output": 5,
+        "cacheRead": 1536,
+        "cacheWrite": 0,
+        "totalTokens": 1721,
+        "cost": {
+          "input": 0.0009000000000000001,
+          "output": 0.00015000000000000001,
+          "cacheRead": 0.000768,
+          "cacheWrite": 0,
+          "total": 0.0018180000000000002
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1779679677452,
+      "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+    },
+    "toolResults": []
+  },
+  {
+    "type": "agent_end",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Please use bash and echo '42'"
+          }
+        ],
+        "timestamp": 1779679675189
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+            "name": "bash",
+            "arguments": {
+              "command": "echo '42'"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 1682,
+          "output": 21,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 1703,
+          "cost": {
+            "input": 0.00841,
+            "output": 0.00063,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.009040000000000001
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1779679675196,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bba75081909ef64a481e606e5b"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_vdbUcxC0VKjMN0ISzYGNpjNg|fc_0633ac6e33837c8f016a13c1bd22448190835ffa94b0fb8013",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "42\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1779679677452
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "42",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0633ac6e33837c8f016a13c1be7dbc8190b46f7d75895be03c\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-5.5",
+        "usage": {
+          "input": 180,
+          "output": 5,
+          "cacheRead": 1536,
+          "cacheWrite": 0,
+          "totalTokens": 1721,
+          "cost": {
+            "input": 0.0009000000000000001,
+            "output": 0.00015000000000000001,
+            "cacheRead": 0.000768,
+            "cacheWrite": 0,
+            "total": 0.0018180000000000002
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1779679677452,
+        "responseId": "resp_0633ac6e33837c8f016a13c1bd89948190b4cc436f64e752b4"
+      }
+    ],
+    "willRetry": false
+  }
+]
