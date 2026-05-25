@@ -1,70 +1,119 @@
 import subprocess
 import json
 
+from typing import TypeAlias
+
 from sill.events import AgentEndEvent, RPCEvent, event_from_dict
 from sill.responses import RPCResponse, response_from_dict
 
-proc = subprocess.Popen(
-    ["pi", "--mode", "rpc", "--no-session"],
-    stdin=subprocess.PIPE,
-    stdout=subprocess.PIPE,
-    text=True,
-)
+
+RPCResult: TypeAlias = RPCEvent | RPCResponse
 
 
-def send(cmd):
-    stdin = proc.stdin
-    if stdin is None:
-        raise RuntimeError("pi RPC process stdin is unavailable")
+class PiSession:
+    def __init__(
+        self,
+        *,
+        provider: str | None = None,
+        model: str | None = None,
+        no_session: bool = True,
+        session_dir: str | None = None,
+    ):
+        self.process = self.start_rpc_process(
+            provider=provider,
+            model=model,
+            no_session=no_session,
+            session_dir=session_dir,
+        )
 
-    stdin.write(json.dumps(cmd) + "\n")
-    stdin.flush()
+    def start_rpc_process(
+        self,
+        *,
+        provider: str | None = None,
+        model: str | None = None,
+        no_session: bool = True,
+        session_dir: str | None = None,
+    ):
+        cmd = [
+            "pi",
+            "--mode",
+            "rpc",
+        ]
 
+        if provider:
+            cmd.extend(["--provider", provider])
 
-def read_turn() -> list[RPCEvent]:
-    events = []
-    stdout = proc.stdout
-    if stdout is None:
-        raise RuntimeError("pi RPC process stdout is unavailable")
+        if model:
+            cmd.extend(["--model", model])
 
-    for line in stdout:
-        payload = json.loads(line)
+        if no_session and session_dir:
+            raise ValueError("Cannot set 'no_session' and 'session_dir'.")
+        elif no_session:
+            cmd.extend(["--no-session"])
+        elif session_dir:
+            cmd.extend(["--session-dir", session_dir])
 
-        if payload.get("type") == "response":
-            response = response_from_dict(payload)
-            if not response.success:
-                raise RuntimeError(response.error or response.raw)
-            continue
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        return proc
 
-        event = event_from_dict(payload)
-        events.append(event)
+    def send_command(self, cmd: dict):
+        stdin = self.process.stdin
+        if stdin is None:
+            raise RuntimeError("pi RPC process stdin is unavailable")
 
-        if isinstance(event, AgentEndEvent):
-            break
+        stdin.write(json.dumps(cmd) + "\n")
+        stdin.flush()
 
-    return events
+    def read_turn(self) -> list[RPCEvent]:
+        events = []
+        stdout = self.process.stdout
+        if stdout is None:
+            raise RuntimeError("pi RPC process stdout is unavailable")
 
+        for line in stdout:
+            payload = json.loads(line)
 
-def read_response() -> RPCResponse:
-    stdout = proc.stdout
-    if stdout is None:
-        raise RuntimeError("pi RPC process stdout is unavailable")
+            if payload.get("type") == "response":
+                response = response_from_dict(payload)
+                if not response.success:
+                    raise RuntimeError(response.error or response.raw)
+                continue
 
-    for line in stdout:
-        payload = json.loads(line)
+            event = event_from_dict(payload)
+            events.append(event)
 
-        if payload.get("type") != "response":
-            continue
+            if isinstance(event, AgentEndEvent):
+                break
 
-        return response_from_dict(payload)
+        return events
 
-    raise RuntimeError("pi RPC process stdout closed before response")
+    def read_response(self) -> list[RPCResult]:
+        results: list[RPCResult] = []
+        stdout = self.process.stdout
+        if stdout is None:
+            raise RuntimeError("pi RPC process stdout is unavailable")
 
+        for line in stdout:
+            payload = json.loads(line)
 
-def talk(message: str) -> str:
-    send({"type": "prompt", "message": message})
-    events = read_turn()
-    end = events[-1]
-    if not isinstance(end, AgentEndEvent):
-        raise RuntimeError("turn ended without agent_end")
-    return end.messages[-1].text
+            if payload.get("type") == "response":
+                response = response_from_dict(payload)
+                results.append(response)
+                return results
+
+            results.append(event_from_dict(payload))
+
+        raise RuntimeError("pi RPC process stdout closed before response")
+
+    def talk(self, message: str) -> str:
+        self.send_command({"type": "prompt", "message": message})
+        events = self.read_turn()
+        end = events[-1]
+        if not isinstance(end, AgentEndEvent):
+            raise RuntimeError("turn ended without agent_end")
+        return end.messages[-1].text
