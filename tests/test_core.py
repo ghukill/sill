@@ -11,7 +11,7 @@ from sill.responses import RPCResponse
 
 def _session_with_process(process: SimpleNamespace) -> PiSession:
     session = PiSession.__new__(PiSession)
-    session.process = process
+    session.pi_rpc_process = process
     return session
 
 
@@ -117,7 +117,7 @@ def test_start_rpc_process_uses_constructor_options(monkeypatch: pytest.MonkeyPa
 
     session = PiSession(provider="openai", model="gpt-test", no_session=False, session_dir="/tmp/pi-session")
 
-    assert isinstance(session.process, FakePopen)
+    assert isinstance(session.pi_rpc_process, FakePopen)
     assert popen_calls == [
         {
             "cmd": [
