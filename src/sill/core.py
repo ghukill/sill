@@ -1,5 +1,6 @@
 import subprocess
 import json
+import uuid
 
 from typing import TypeAlias
 
@@ -61,13 +62,21 @@ class PiSession:
         )
         return proc
 
-    def send_command(self, cmd: dict):
+    def send_command(self, cmd: dict, cmd_id: str | None = None):
         stdin = self.process.stdin
         if stdin is None:
             raise RuntimeError("pi RPC process stdin is unavailable")
 
+        # mint id if not passed
+        if not cmd_id:
+            cmd_id = str(uuid.uuid4())
+        cmd["id"] = cmd_id
+
         stdin.write(json.dumps(cmd) + "\n")
         stdin.flush()
+
+        # TODO: instead of ID, maybe poll for response with matching id?
+        return cmd_id
 
     def read_turn(self) -> list[RPCEvent]:
         events = []
