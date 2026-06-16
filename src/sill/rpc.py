@@ -14,12 +14,66 @@ from sill.responses import RPCResponse, response_from_dict
 RPCResult: TypeAlias = RPCEvent | RPCResponse
 
 
+class RPCResultBuffer:
+    """Thread-safe, single-consumer buffer of parsed RPC results.
+
+    The output listener thread appends results as they are decoded; a reader
+    blocks in ``read_until`` until a result satisfying a predicate arrives. When
+    the underlying streams close, ``close`` wakes any waiting reader so it can
+    fail instead of blocking forever.
+    """
+
+    def __init__(self) -> None:
+        self._results: list[RPCResult] = []
+        self._condition = threading.Condition()
+        self._closed = False
+
+    def append(self, result: RPCResult) -> None:
+        with self._condition:
+            self._results.append(result)
+            self._condition.notify_all()
+
+    def close(self) -> None:
+        with self._condition:
+            self._closed = True
+            self._condition.notify_all()
+
+    def read_until(
+        self,
+        predicate: Callable[[RPCResult], bool],
+        *,
+        timeout: float | None = None,
+    ) -> list[RPCResult]:
+        """Block until a buffered result matches ``predicate``.
+
+        Returns the buffered results up to and including the first match,
+        removing them from the buffer. Raises ``RuntimeError`` if the buffer is
+        closed before a match arrives, or ``TimeoutError`` if ``timeout``
+        elapses.
+        """
+        with self._condition:
+            scanned = 0
+            while True:
+                while scanned < len(self._results):
+                    if predicate(self._results[scanned]):
+                        end = scanned + 1
+                        results = self._results[:end]
+                        del self._results[:end]
+                        return results
+                    scanned += 1
+
+                if self._closed:
+                    raise RuntimeError("RPC output stream closed before a match")
+                if not self._condition.wait(timeout):
+                    raise TimeoutError("timed out waiting for an RPC result")
+
+
 class PiRPCOutputListener:
     def __init__(
         self,
         process: Any,
         *,
-        out_pipe: list[RPCResult],
+        out_pipe: RPCResultBuffer,
         on_stderr: Callable[[str], None] | None = None,
     ):
         self.process = process
@@ -86,6 +140,7 @@ class PiRPCOutputListener:
                         self._unregister_output_stream(selector, key.fileobj)
         finally:
             selector.close()
+            self.out_pipe.close()
 
     def _append_output(self, stream_state: dict[str, Any], text: str) -> None:
         if not text:

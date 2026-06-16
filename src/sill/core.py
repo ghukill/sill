@@ -2,9 +2,9 @@ import json
 import subprocess
 import uuid
 
-from sill.events import AgentEndEvent, event_from_dict
-from sill.responses import RPCResponse, response_from_dict
-from sill.rpc import PiRPCOutputListener, RPCResult
+from sill.events import AgentEndEvent
+from sill.responses import RPCResponse
+from sill.rpc import PiRPCOutputListener, RPCResult, RPCResultBuffer
 
 
 class PiSession:
@@ -16,7 +16,7 @@ class PiSession:
         no_session: bool = True,
         session_dir: str | None = None,
     ):
-        self.rpc_results_buffer: list[RPCResult] = []
+        self.rpc_results_buffer = RPCResultBuffer()
 
         self.pi_rpc_process = self.start_pi_rpc_process(
             provider=provider,
@@ -82,11 +82,19 @@ class PiSession:
         # TODO: instead of ID, maybe poll for response with matching id?
         return cmd_id
 
-    def read_turn(self) -> list[RPCResult]:
-        if not self.rpc_results_buffer:
-            raise RuntimeError("no RPC results available")
+    def read_turn(self, *, timeout: float | None = None) -> list[RPCResult]:
+        """Block until the current agent turn completes.
 
-        first_result = self.rpc_results_buffer[0]
+        Returns every buffered result up to and including the ``agent_end``
+        event. The turn is expected to begin with a successful ``prompt``
+        response.
+        """
+        results = self.rpc_results_buffer.read_until(
+            lambda result: isinstance(result, AgentEndEvent),
+            timeout=timeout,
+        )
+
+        first_result = results[0]
         if not (
             isinstance(first_result, RPCResponse)
             and first_result.command == "prompt"
@@ -94,33 +102,27 @@ class PiSession:
         ):
             raise RuntimeError("turn did not start with a successful prompt response")
 
-        results: list[RPCResult] = []
-        for index, result in enumerate(self.rpc_results_buffer):
-            results.append(result)
-            if isinstance(result, AgentEndEvent):
-                del self.rpc_results_buffer[: index + 1]
-                return results
+        return results
 
-        raise RuntimeError("turn has not completed")
+    def read_response(
+        self,
+        cmd_id: str | None = None,
+        *,
+        timeout: float | None = None,
+    ) -> list[RPCResult]:
+        """Block until a command response is emitted.
 
-    def read_response(self) -> list[RPCResult]:
-        raise NotImplementedError("Needs rework post refactor")
-        results: list[RPCResult] = []
-        stdout = self.pi_rpc_process.stdout
-        if stdout is None:
-            raise RuntimeError("pi RPC pi_rpc_process stdout is unavailable")
+        Returns every buffered result up to and including the response. When
+        ``cmd_id`` is provided, only a response carrying the matching ``id`` is
+        accepted; otherwise the first response encountered is returned.
+        """
 
-        for line in stdout:
-            payload = json.loads(line)
+        def is_target_response(result: RPCResult) -> bool:
+            if not isinstance(result, RPCResponse):
+                return False
+            return cmd_id is None or result.id == cmd_id
 
-            if payload.get("type") == "response":
-                response = response_from_dict(payload)
-                results.append(response)
-                return results
-
-            results.append(event_from_dict(payload))
-
-        raise RuntimeError("pi RPC pi_rpc_process stdout closed before response")
+        return self.rpc_results_buffer.read_until(is_target_response, timeout=timeout)
 
     def ping(self):
         """Send simple 'ping' message."""

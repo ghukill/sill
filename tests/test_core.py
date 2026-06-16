@@ -5,8 +5,9 @@ from types import SimpleNamespace
 import pytest
 
 from sill.core import PiSession
-from sill.events import AgentEndEvent, AgentStartEvent
-from sill.responses import RPCResponse
+from sill.events import AgentEndEvent, AgentStartEvent, event_from_dict
+from sill.responses import RPCResponse, response_from_dict
+from sill.rpc import RPCResultBuffer
 
 
 def _session_with_process(process: SimpleNamespace) -> PiSession:
@@ -15,22 +16,23 @@ def _session_with_process(process: SimpleNamespace) -> PiSession:
     return session
 
 
-def _json_lines(payloads: list[dict]) -> str:
-    return "".join(json.dumps(payload) + "\n" for payload in payloads)
+def _buffer_with(payloads: list[dict]) -> RPCResultBuffer:
+    buffer = RPCResultBuffer()
+    for payload in payloads:
+        if payload.get("type") == "response":
+            buffer.append(response_from_dict(payload))
+        else:
+            buffer.append(event_from_dict(payload))
+    return buffer
 
 
 def test_read_response_returns_events_then_final_response() -> None:
-    session = _session_with_process(
-        SimpleNamespace(
-            stdout=io.StringIO(
-                _json_lines(
-                    [
-                        {"type": "agent_start"},
-                        {"type": "response", "command": "compact", "success": True},
-                    ]
-                )
-            )
-        )
+    session = _session_with_process(SimpleNamespace())
+    session.rpc_results_buffer = _buffer_with(
+        [
+            {"type": "agent_start"},
+            {"type": "response", "command": "compact", "success": True},
+        ]
     )
 
     results = session.read_response()
@@ -42,68 +44,79 @@ def test_read_response_returns_events_then_final_response() -> None:
     assert results[-1].success is True
 
 
-def test_read_turn_returns_events_until_agent_end() -> None:
-    session = _session_with_process(
-        SimpleNamespace(
-            stdout=io.StringIO(
-                _json_lines(
-                    [
-                        {"type": "agent_start"},
-                        {
-                            "type": "agent_end",
-                            "messages": [
-                                {"role": "assistant", "content": "Done"},
-                            ],
-                        },
-                        {"type": "agent_start"},
-                    ]
-                )
-            )
-        )
+def test_read_response_matches_command_id() -> None:
+    session = _session_with_process(SimpleNamespace())
+    session.rpc_results_buffer = _buffer_with(
+        [
+            {"type": "response", "command": "ping", "success": True, "id": "first"},
+            {"type": "response", "command": "ping", "success": True, "id": "second"},
+        ]
     )
 
-    events = session.read_turn()
+    results = session.read_response("second")
 
-    assert len(events) == 2
-    assert isinstance(events[0], AgentStartEvent)
-    assert isinstance(events[1], AgentEndEvent)
-    assert events[1].messages[-1].text == "Done"
+    assert results[-1].id == "second"
+    # The unmatched leading response is consumed alongside the match.
+    assert len(results) == 2
 
 
-def test_send_command_writes_json_line_to_process_stdin() -> None:
+def test_read_turn_returns_events_until_agent_end() -> None:
+    session = _session_with_process(SimpleNamespace())
+    session.rpc_results_buffer = _buffer_with(
+        [
+            {"type": "response", "command": "prompt", "success": True},
+            {"type": "agent_start"},
+            {
+                "type": "agent_end",
+                "messages": [{"role": "assistant", "content": "Done"}],
+            },
+            {"type": "agent_start"},
+        ]
+    )
+
+    results = session.read_turn()
+
+    assert len(results) == 3
+    assert isinstance(results[0], RPCResponse)
+    assert isinstance(results[1], AgentStartEvent)
+    assert isinstance(results[-1], AgentEndEvent)
+    assert results[-1].messages[-1].text == "Done"
+
+
+def test_read_turn_requires_prompt_response_first() -> None:
+    session = _session_with_process(SimpleNamespace())
+    session.rpc_results_buffer = _buffer_with(
+        [
+            {"type": "agent_start"},
+            {"type": "agent_end", "messages": []},
+        ]
+    )
+
+    with pytest.raises(RuntimeError, match="prompt response"):
+        session.read_turn()
+
+
+def test_read_until_raises_when_buffer_closes_before_match() -> None:
+    buffer = RPCResultBuffer()
+    buffer.append(event_from_dict({"type": "agent_start"}))
+    buffer.close()
+
+    with pytest.raises(RuntimeError, match="closed"):
+        buffer.read_until(lambda result: isinstance(result, AgentEndEvent))
+
+
+def test_send_command_writes_json_line_with_id_to_process_stdin() -> None:
     stdin = io.StringIO()
     session = _session_with_process(SimpleNamespace(stdin=stdin))
 
-    session.send_command({"type": "prompt", "message": "Hello"})
+    cmd_id = session.send_command({"type": "prompt", "message": "Hello"}, cmd_id="req-1")
 
-    assert stdin.getvalue() == '{"type": "prompt", "message": "Hello"}\n'
-
-
-def test_talk_sends_prompt_and_returns_last_agent_message_text() -> None:
-    stdin = io.StringIO()
-    session = _session_with_process(
-        SimpleNamespace(
-            stdin=stdin,
-            stdout=io.StringIO(
-                _json_lines(
-                    [
-                        {
-                            "type": "agent_end",
-                            "messages": [
-                                {"role": "user", "content": "Hi"},
-                                {"role": "assistant", "content": "Hello back"},
-                            ],
-                        }
-                    ]
-                )
-            ),
-        )
-    )
-
-    response = session.talk("Hi")
-
-    assert json.loads(stdin.getvalue()) == {"type": "prompt", "message": "Hi"}
-    assert response == "Hello back"
+    assert cmd_id == "req-1"
+    assert json.loads(stdin.getvalue()) == {
+        "type": "prompt",
+        "message": "Hello",
+        "id": "req-1",
+    }
 
 
 def test_start_rpc_process_uses_constructor_options(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -133,6 +146,7 @@ def test_start_rpc_process_uses_constructor_options(monkeypatch: pytest.MonkeyPa
             ],
             "stdin": -1,
             "stdout": -1,
+            "stderr": -1,
             "text": True,
         }
     ]
