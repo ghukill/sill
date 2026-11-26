@@ -4,6 +4,45 @@ A small Python client for driving the [pi](https://github.com/earendil-works/pi-
 
 `sill` spawns `pi --mode rpc` as a subprocess, sends JSON commands to it, and hands you back typed events and responses.
 
+## Installation
+
+`sill` requires Python 3.13+ and the `pi` CLI on your `PATH`. It is installed
+straight from GitHub.
+
+### Add to a uv project
+
+```bash
+uv add git+https://github.com/ghukill/sill
+```
+
+Pin to a branch, tag, or commit with `@`:
+
+```bash
+uv add git+https://github.com/ghukill/sill@main
+```
+
+### Use it without a project (uvx / uv run)
+
+`sill` is a library rather than a command-line tool, so there is no `sill`
+command for `uvx` to run. Instead, use `uvx --from` to open a throwaway Python
+REPL with `sill` installed:
+
+```bash
+uvx --from git+https://github.com/ghukill/sill python
+```
+
+Or run a single script with `sill` available:
+
+```bash
+uv run --with git+https://github.com/ghukill/sill my_script.py
+```
+
+### pip
+
+```bash
+pip install git+https://github.com/ghukill/sill
+```
+
 ## Quickstart
 
 ### Send a prompt and read the turn
